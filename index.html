@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Sinh Thái U Minh — Rừng Tràm Trên Đất Than Bùn Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f7f8f3;
+      --bg-white: #ffffff;
+      --forest-dark: #0f2e20;
+      --forest-main: #1b4332;
+      --forest-mid: #2d6a4f;
+      --forest-light: #52b788;
+      --forest-pale: #d8f3dc;
+      --peat-dark: #3d2616;
+      --peat-mid: #6b4423;
+      --honey-gold: #d99b26;
+      --honey-light: #f6e7c1;
+      --water-tannin: #7c3f1d;
+      --text-main: #1f2d27;
+      --text-muted: #52635b;
+      --border-soft: #dce5de;
+      --shadow-sm: 0 4px 14px rgba(15, 46, 32, 0.06);
+      --shadow-md: 0 12px 30px rgba(15, 46, 32, 0.1);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(15, 46, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--forest-light), var(--honey-gold));
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--forest-pale);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .nav-badge-umt { border-bottom: 2px solid var(--forest-light); }
+    .nav-badge-umh { border-bottom: 2px solid var(--honey-gold); }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      position: relative;
+      padding: 140px 0 90px;
+      background: radial-gradient(circle at 80% 20%, #265c42 0%, #143b2a 48%, #0a2117 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(82, 183, 136, 0.18);
+      border: 1px solid rgba(82, 183, 136, 0.45);
+      color: var(--forest-pale);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--honey-gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.06rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 30px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--forest-light);
+      color: #092217;
+    }
+    .btn-primary:hover {
+      background: #6bd09f;
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: var(--honey-gold);
+      color: #211504;
+    }
+    .btn-gold:hover {
+      background: #e9ad3b;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.16);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--honey-gold);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero-stat span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+      display: block;
+      line-height: 1.35;
+    }
+
+    .hero-visual-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 24px 50px rgba(0,0,0,0.3);
+    }
+
+    .hero-visual-caption {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ================= SECTIONS COMMON ================= */
+    section {
+      padding: 84px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--forest-pale);
+      color: var(--forest-main);
+      margin-bottom: 12px;
+    }
+
+    .section-tag.gold {
+      background: var(--honey-light);
+      color: #7c5206;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+      color: var(--forest-dark);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* ================= OVERVIEW & MAP + PEATLAND ================= */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      font-size: 1.4rem;
+      color: var(--forest-dark);
+      margin-bottom: 12px;
+    }
+
+    .map-interactive-box {
+      position: relative;
+      background: #eaf4ec;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 16px;
+      border: 1px solid #cce0d0;
+    }
+
+    .map-region {
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .map-region:hover {
+      filter: brightness(1.08);
+    }
+
+    .map-info-panel {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: #fff;
+      border-left: 4px solid var(--forest-mid);
+      font-size: 0.9rem;
+    }
+
+    /* Peatland Layers */
+    .soil-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .soil-layer {
+      border-radius: 10px;
+      padding: 14px 18px;
+      cursor: pointer;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .soil-layer:hover, .soil-layer.active {
+      transform: translateX(6px);
+      border-color: var(--honey-gold);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .layer-1 { background: linear-gradient(90deg, #2d6a4f, #40916c); }
+    .layer-2 { background: linear-gradient(90deg, #7c3f1d, #9c5227); }
+    .layer-3 { background: linear-gradient(90deg, #3d2616, #583720); }
+    .layer-4 { background: linear-gradient(90deg, #5c677d, #7d8597); }
+
+    .soil-detail-box {
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--bg-cream);
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+    }
+
+    /* ================= TWO MAIN PARTS: U MINH THƯỢNG & U MINH HẠ ================= */
+    .park-section {
+      position: relative;
+    }
+
+    .park-section.umt {
+      background: linear-gradient(180deg, #eef6f0 0%, #f7f8f3 100%);
+      border-top: 1px solid #d5e5d9;
+    }
+
+    .park-section.umh {
+      background: linear-gradient(180deg, #fbf6ea 0%, #f7f8f3 100%);
+      border-top: 1px solid #eadcc0;
+    }
+
+    .park-hero-banner {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 28px;
+    }
+
+    .park-hero-banner.umt-border { border-top: 6px solid var(--forest-mid); }
+    .park-hero-banner.umh-border { border-top: 6px solid var(--honey-gold); }
+
+    .park-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--forest-pale);
+      color: var(--forest-dark);
+    }
+
+    .badge.amber {
+      background: var(--honey-light);
+      color: #704804;
+    }
+
+    .badge.red-book {
+      background: #fde8e8;
+      color: #9b1c1c;
+    }
+
+    .park-quick-facts {
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .fact-item small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fact-item strong {
+      font-size: 1.05rem;
+      color: var(--forest-dark);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--forest-mid);
+      color: var(--forest-main);
+    }
+
+    .tab-btn.active-umt {
+      background: var(--forest-mid);
+      color: #fff;
+      border-color: var(--forest-mid);
+    }
+
+    .tab-btn.active-umh {
+      background: #b7791f;
+      color: #fff;
+      border-color: #b7791f;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .info-cards-grid.two-cols {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mini-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-card h4 {
+      font-size: 1.06rem;
+      color: var(--forest-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-card ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .mini-card li {
+      margin-bottom: 6px;
+    }
+
+    .bio-counter-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .bio-counter {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .bio-counter strong {
+      display: block;
+      font-size: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--forest-mid);
+    }
+
+    .umh .bio-counter strong {
+      color: #9c620c;
+    }
+
+    .bio-counter span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= COMPARISON TABLE & CHART ================= */
+    .compare-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .table-wrapper {
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.93rem;
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--forest-dark);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    thead th:nth-child(2) { background: #1e4d38; }
+    thead th:nth-child(3) { background: #744d12; }
+
+    tbody tr:hover {
+      background: #f9fbf9;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--forest-dark);
+      width: 22%;
+      background: #f4f7f5;
+    }
+
+    .chart-box {
+      display: none;
+      background: var(--bg-white);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .bar-row {
+      margin-bottom: 18px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      background: #edf2ee;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .bar-fill-umt {
+      height: 100%;
+      background: linear-gradient(90deg, var(--forest-mid), var(--forest-light));
+      border-radius: 999px;
+    }
+
+    .bar-fill-umh {
+      height: 100%;
+      background: linear-gradient(90deg, #b7791f, var(--honey-gold));
+      border-radius: 999px;
+    }
+
+    /* ================= SPECIES GALLERY / FILTER ================= */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      font-weight: 500;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--forest-main);
+      color: #fff;
+      border-color: var(--forest-main);
+    }
+
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .species-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .species-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .species-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .species-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--forest-pale);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .species-card h4 {
+      font-size: 1.1rem;
+      color: var(--forest-dark);
+    }
+
+    .species-sci {
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .species-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .species-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-soft);
+    }
+
+    /* ================= CONSERVATION & QUIZ ================= */
+    .conservation-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .quiz-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 16px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: var(--transition);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--forest-mid);
+      background: #eef6f0;
+    }
+
+    .quiz-option.correct {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .quiz-option.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--forest-dark);
+      color: rgba(255, 255, 255, 0.82);
+      padding: 56px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    footer h4 {
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 14px;
+      font-size: 1.15rem;
+    }
+
+    footer ul {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    footer li {
+      margin-bottom: 8px;
+    }
+
+    footer a:hover {
+      color: var(--honey-gold);
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .overview-grid,
+      .park-hero-banner,
+      .conservation-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-cards-grid,
+      .species-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bio-counter-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--forest-dark);
+        flex-direction: column;
+        padding: 16px 24px 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .info-cards-grid,
+      .info-cards-grid.two-cols,
+      .species-grid {
+        grid-template-columns: 1fr;
+      }
+      .bio-counter-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-7"/>
+            <path d="M17 15c0-4-5-9-5-9s-5 5-5 9a5 5 0 0 0 10 0Z"/>
+            <path d="M5 18c-1.5 0-3-1.2-3-3 0-2.5 3-5 3-5s1.2 1.2 2 2.5"/>
+            <path d="M19 18c1.5 0 3-1.2 3-3 0-2.5-3-5-3-5s-1.2 1.2-2 2.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Hệ Sinh Thái U Minh</strong>
+          <span>Rừng Tràm Trên Đất Than Bùn</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#tong-quan">Tổng quan</a></li>
+        <li><a href="#u-minh-thuong" class="nav-badge-umt">U Minh Thượng</a></li>
+        <li><a href="#u-minh-ha" class="nav-badge-umh">U Minh Hạ</a></li>
+        <li><a href="#so-sanh">So sánh</a></li>
+        <li><a href="#sinh-vat">Sinh vật</a></li>
+        <li><a href="#bao-ton">Bảo tồn & Quiz</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <svg class="hero-pattern" viewBox="0 0 1440 600" preserveAspectRatio="none">
+      <path fill="#ffffff" d="M0,450 C240,390 480,500 720,430 C960,360 1200,460 1440,400 L1440,600 L0,600 Z"></path>
+      <path fill="#52b788" d="M0,510 C320,460 640,560 960,490 C1200,440 1320,510 1440,480 L1440,600 L0,600 Z"></path>
+    </svg>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">🌿 Hệ sinh thái đất ngập nước độc nhất Việt Nam</div>
+        <h1>Khám phá <span>Hệ Sinh Thái U Minh</span>: Thượng &amp; Hạ</h1>
+        <p>
+          Trải dài bên bờ Vịnh Thái Lan thuộc Bán đảo Cà Mau, rừng U Minh là kiểu rừng tràm úng phèn hình thành trên lớp đất than bùn cổ đại quý hiếm bậc nhất Đông Nam Á, được chia cắt bởi dòng sông Trẹm hiền hòa thành hai vùng sinh thái đặc sắc: <strong>U Minh Thượng</strong> và <strong>U Minh Hạ</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#u-minh-thuong" class="btn btn-primary">🌲 Khám phá U Minh Thượng</a>
+          <a href="#u-minh-ha" class="btn btn-gold">🍯 Khám phá U Minh Hạ</a>
+          <a href="#so-sanh" class="btn btn-outline">⚖️ So sánh 2 phân khu</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>~2.000 km²</strong>
+            <span>Diện tích rừng U Minh nguyên thủy xưa</span>
+          </div>
+          <div class="hero-stat">
+            <strong>3.000–6.000</strong>
+            <span>Năm tuổi lớp than bùn hữu cơ</span>
+          </div>
+          <div class="hero-stat">
+            <strong>2 VQG</strong>
+            <span>VQG U Minh Thượng &amp; VQG U Minh Hạ</span>
+          </div>
+          <div class="hero-stat">
+            <strong>UNESCO</strong>
+            <span>Vùng lõi Khu Dự trữ Sinh quyển Thế giới</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artistic Ecological SVG Illustration -->
+      <div class="hero-visual-card">
+        <svg viewBox="0 0 420 320" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1b4332"/>
+              <stop offset="65%" stop-color="#d99b26" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#f4a261" stop-opacity="0.9"/>
+            </linearGradient>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7c3f1d"/>
+              <stop offset="100%" stop-color="#3d2616"/>
+            </linearGradient>
+          </defs>
+          <!-- Sky -->
+          <rect width="420" height="210" rx="12" fill="url(#skyGrad)"/>
+          <!-- Sun -->
+          <circle cx="290" cy="115" r="42" fill="#fde68a" opacity="0.85"/>
+          <!-- Distant trees -->
+          <path d="M0 185 Q45 140 85 180 T170 175 T260 185 T350 170 T420 185 L420 215 L0 215 Z" fill="#1b4332" opacity="0.85"/>
+          <!-- Cajuput (Tram) Trunks & Canopies -->
+          <g stroke="#d8f3dc" stroke-width="2" opacity="0.7">
+            <line x1="55" y1="210" x2="52" y2="95"/>
+            <line x1="115" y1="210" x2="119" y2="80"/>
+            <line x1="175" y1="210" x2="172" y2="105"/>
+            <line x1="365" y1="210" x2="360" y2="90"/>
+          </g>
+          <circle cx="52" cy="90" r="28" fill="#2d6a4f"/>
+          <circle cx="118" cy="75" r="34" fill="#40916c"/>
+          <circle cx="172" cy="100" r="24" fill="#2d6a4f"/>
+          <circle cx="360" cy="85" r="32" fill="#1b4332"/>
+          <!-- Flying Birds -->
+          <path d="M235 65 Q242 58 249 65 Q256 58 263 65" fill="none" stroke="#fff" stroke-width="2"/>
+          <path d="M265 82 Q270 77 275 82 Q280 77 285 82" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <!-- Tannin Water & Peat Base -->
+          <rect y="205" width="420" height="75" fill="url(#waterGrad)"/>
+          <rect y="275" width="420" height="45" rx="0 0 12 12" fill="#26160c"/>
+          <!-- Water ripples & lilies -->
+          <ellipse cx="130" cy="245" rx="34" ry="5" fill="#d99b26" opacity="0.35"/>
+          <ellipse cx="290" cy="230" rx="50" ry="6" fill="#fde68a" opacity="0.3"/>
+          <!-- Traditional Boat (Vo lai / Xuong ba la) -->
+          <path d="M180 238 Q220 250 265 236 L252 246 Q220 254 190 245 Z" fill="#111"/>
+          <!-- Label -->
+          <text x="20" y="302" fill="#f6e7c1" font-size="11" font-family="Be Vietnam Pro, sans-serif">Tầng nước đỏ Tannin &amp; Lớp đất than bùn cổ đại (0,5m – 3m)</text>
+        </svg>
+        <div class="hero-visual-caption">
+          <span>Mô phỏng sinh cảnh rừng Tràm U Minh lúc hoàng hôn</span>
+          <span>📍 An Giang – Cà Mau</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: TỔNG QUAN & CẤU TRÚC ĐỊA CHẤT -->
+  <section id="tong-quan">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Tổng quan địa lý &amp; thổ nhưỡng</span>
+        <h2>Vì sao Rừng U Minh lại độc nhất vô nhị?</h2>
+        <p>
+          Rừng U Minh là một trong hai khu rừng đầm lầy than bùn nhiệt đới quan trọng cuối cùng còn sót lại tại Việt Nam. Toàn bộ cánh rừng được chia làm hai phần rõ rệt bởi dòng <strong>sông Trẹm</strong> (dài ~42 km) và <strong>sông Cái Tàu</strong>.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <!-- Interactive Schematic Map -->
+        <div class="card">
+          <h3>🗺️ Sơ đồ phân chia U Minh Thượng &amp; Hạ</h3>
+          <p style="font-size:0.92rem; color: var(--text-muted);">
+            Nhấp vào từng khu vực hoặc dòng sông trên sơ đồ dưới đây để xem thông tin ranh giới và vị trí hành chính cập nhật.
+          </p>
+
+          <div class="map-interactive-box">
+            <svg viewBox="0 0 460 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sea (Vinh Thai Lan) -->
+              <path d="M0 0 L130 0 Q105 90 120 175 Q130 240 95 290 L0 290 Z" fill="#a8dadc" opacity="0.7"/>
+              <text x="16" y="145" fill="#1d3557" font-size="12" font-weight="700" transform="rotate(-90 25 145)">VỊNH THÁI LAN</text>
+
+              <!-- Land background -->
+              <path d="M130 0 L460 0 L460 290 L95 290 Q130 240 120 175 Q105 90 130 0 Z" fill="#f1f5f0"/>
+
+              <!-- U Minh Thuong Zone -->
+              <g class="map-region" onclick="showMapInfo('umt')">
+                <path d="M155 25 L350 25 L365 110 L145 125 Z" fill="#2d6a4f" rx="14" opacity="0.9"/>
+                <circle cx="255" cy="70" r="8" fill="#d8f3dc"/>
+                <text x="192" y="65" fill="#fff" font-size="14" font-weight="700">U MINH THƯỢNG</text>
+                <text x="180" y="85" fill="#d8f3dc" font-size="10.5">Tỉnh An Giang (Kiên Giang cũ)</text>
+                <text x="200" y="102" fill="#f6e7c1" font-size="10">Vùng lõi ~8.038 ha • Ramsar</text>
+              </g>
+
+              <!-- Song Trem River Divider -->
+              <g class="map-region" onclick="showMapInfo('trem')">
+                <path d="M120 155 Q230 130 330 145 T430 132" fill="none" stroke="#7c3f1d" stroke-width="10" stroke-linecap="round"/>
+                <path d="M120 155 Q230 130 330 145 T430 132" fill="none" stroke="#d99b26" stroke-width="2" stroke-dasharray="6,4"/>
+                <rect x="200" y="128" width="142" height="22" rx="11" fill="#fff" stroke="#7c3f1d"/>
+                <text x="210" y="143" fill="#7c3f1d" font-size="10.5" font-weight="700">🌊 Sông Trẹm (~42 km)</text>
+              </g>
+
+              <!-- U Minh Ha Zone -->
+              <g class="map-region" onclick="showMapInfo('umh')">
+                <path d="M135 170 L375 162 L355 262 L120 265 Z" fill="#b7791f" opacity="0.9"/>
+                <circle cx="250" cy="215" r="8" fill="#fef3c7"/>
+                <text x="202" y="208" fill="#fff" font-size="14" font-weight="700">U MINH HẠ</text>
+                <text x="216" y="227" fill="#fef3c7" font-size="10.5">Tỉnh Cà Mau</text>
+                <text x="185" y="245" fill="#fff" font-size="10">Vùng lõi 8.527,8 ha • DTSQ UNESCO</text>
+              </g>
+            </svg>
+
+            <div class="map-info-panel" id="mapInfoPanel">
+              <strong>🌊 Ranh giới tự nhiên — Sông Trẹm &amp; Sông Cái Tàu:</strong>
+              Chiều dài khoảng 42 km, nước mang màu nâu đỏ đặc trưng của chất tannin lá tràm. Dòng sông chảy từ kênh Tân Bằng - Cán Gáo ra ngã ba sông Ông Đốc, phân tách rừng U Minh thành phần phía Bắc (U Minh Thượng) và phần phía Nam (U Minh Hạ).
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Peatland Cross-Section -->
+        <div class="card">
+          <h3>🪨 Cấu trúc tầng Đất Than Bùn cổ đại</h3>
+          <p style="font-size:0.92rem; color: var(--text-muted);">
+            "Trái tim" của hệ sinh thái U Minh là lớp than bùn hình thành từ xác thực vật tích tụ hàng nghìn năm trong điều kiện ngập nước yếm khí. Nhấp vào từng tầng để tìm hiểu vai trò sinh thái:
+          </p>
+
+          <div class="soil-layers">
+            <div class="soil-layer layer-1 active" onclick="selectLayer(1, this)">
+              <span><strong>1. Tầng tán rừng Tràm &amp; thảm thực vật</strong></span>
+              <span>Cao 10 – 25m ▾</span>
+            </div>
+            <div class="soil-layer layer-2" onclick="selectLayer(2, this)">
+              <span><strong>2. Tầng nước ngập phèn giàu Tannin</strong></span>
+              <span>Mùa nổi 0,4 – 1,2m ▾</span>
+            </div>
+            <div class="soil-layer layer-3" onclick="selectLayer(3, this)">
+              <span><strong>3. Tầng Đất Than Bùn cổ đại (Peatland)</strong></span>
+              <span>Dày 0,5 – 3,0m ▾</span>
+            </div>
+            <div class="soil-layer layer-4" onclick="selectLayer(4, this)">
+              <span><strong>4. Tầng nền Đất Sét phèn cổ đại</strong></span>
+              <span>Nền đáy trầm tích ▾</span>
+            </div>
+          </div>
+
+          <div class="soil-detail-box" id="soilDetailBox">
+            <strong>Tầng tán rừng Tràm (Melaleuca cajuputi):</strong> Chiếm ưu thế tuyệt đối, mọc thành quần thể hỗn giao cùng cây móp, trâm, bùi và tầng dây leo choại, dương xỉ bên dưới. Bộ rễ tràm thích nghi hoàn hảo với môi trường ngập nước chua phèn và giúp cố định lớp than bùn bên dưới.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PHẦN I — U MINH THƯỢNG -->
+  <section id="u-minh-thuong" class="park-section umt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Phần I • Khu bảo tồn phía Bắc sông Trẹm</span>
+        <h2>Vườn Quốc gia U Minh Thượng</h2>
+        <p>
+          Nơi duy nhất tại Đồng bằng sông Cửu Long còn bảo tồn tương đối nguyên vẹn kiểu rừng cực đỉnh nguyên sinh trên nền đất than bùn cổ đại.
+        </p>
+      </div>
+
+      <div class="park-hero-banner umt-border">
+        <div>
+          <h3 style="font-size:1.65rem; color:var(--forest-dark); margin-bottom:8px;">
+            "Bảo tàng thiên nhiên đất ngập nước than bùn"
+          </h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">
+            Tọa lạc tại <strong>xã U Minh Thượng, tỉnh An Giang</strong> (trước sáp nhập năm 2025 thuộc địa bàn các xã An Minh Bắc và Minh Thuận, huyện U Minh Thượng, tỉnh Kiên Giang), cách trung tâm Rạch Giá khoảng 60–65 km về phía Tây Nam. Vườn được bao bọc bởi hệ thống đê bao khép kín dài <strong>60 km</strong> để giữ mực nước bảo vệ tầng than bùn.
+          </p>
+          <div class="park-badges">
+            <span class="badge">🌍 Khu DTSQ Thế giới Kiên Giang (UNESCO 2006)</span>
+            <span class="badge">🏆 Vườn Di sản ASEAN (2012)</span>
+            <span class="badge">💧 Khu Ramsar Thế giới #2.228 (2015)</span>
+            <span class="badge red-book">🏛️ 31 Di tích Lịch sử Kháng chiến</span>
+          </div>
+        </div>
+
+        <div class="park-quick-facts">
+          <div class="fact-item">
+            <small>Thành lập VQG</small>
+            <strong>14/01/2002</strong>
+          </div>
+          <div class="fact-item">
+            <small>Tổng diện tích</small>
+            <strong>21.107 ha</strong>
+          </div>
+          <div class="fact-item">
+            <small>Vùng lõi bảo vệ</small>
+            <strong>8.038 – 8.053 ha</strong>
+          </div>
+          <div class="fact-item">
+            <small>Vùng đệm</small>
+            <strong>13.069 ha</strong>
+          </div>
+          <div class="fact-item">
+            <small>Đất than bùn</small>
+            <strong>~3.000 ha (dày 1–3m)</strong>
+          </div>
+          <div class="fact-item">
+            <small>Mùa đẹp nhất</small>
+            <strong>Tháng 8 – Tháng 11</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- UMT Tabs -->
+      <div class="tabs-bar" id="umtTabs">
+        <button class="tab-btn active-umt" onclick="switchTab('umt', 'umt-bio', this)">🦚 Đa dạng sinh học</button>
+        <button class="tab-btn" onclick="switchTab('umt', 'umt-eco', this)">🌿 Sinh cảnh &amp; Địa chất</button>
+        <button class="tab-btn" onclick="switchTab('umt', 'umt-history', this)">🛶 Lịch sử &amp; Điểm tham quan</button>
+      </div>
+
+      <!-- Tab 1: Biodiversity UMT -->
+      <div class="tab-panel active" id="umt-bio">
+        <div class="bio-counter-row">
+          <div class="bio-counter"><strong>254–260</strong><span>Loài thực vật bậc cao</span></div>
+          <div class="bio-counter"><strong>184–188</strong><span>Loài chim</span></div>
+          <div class="bio-counter"><strong>32</strong><span>Loài thú</span></div>
+          <div class="bio-counter"><strong>39–51</strong><span>Loài bò sát, lưỡng cư</span></div>
+          <div class="bio-counter"><strong>57–72</strong><span>Loài Sách Đỏ VN / IUCN</span></div>
+        </div>
+
+        <div class="info-cards-grid">
+          <div class="mini-card">
+            <h4>🌳 Hệ thực vật đặc trưng</h4>
+            <ul>
+              <li><strong>Tầng cây gỗ:</strong> Tràm bản địa (<em>Melaleuca cajuputi</em>) có độ che phủ 0,4–0,88; mọc xen với Móp, Bùi, Dấu dầu ba lá, Trâm.</li>
+              <li><strong>Thực vật thủy sinh &amp; dây leo:</strong> Bèo tấm (<em>Lemna tenera</em>) rất hiếm ở Đông Nam Á nhưng phổ biến tại đây; dương xỉ, dây choại, sậy, năn.</li>
+              <li><strong>5 họ lớn nhất:</strong> Hòa thảo (41 loài), Cói (28 loài), Cúc (13 loài), Đậu (11 loài), Cà phê (10 loài).</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h4>🦅 Chim nước &amp; Sân chim</h4>
+            <ul>
+              <li>Là 1 trong 63 Vùng chim quan trọng (IBA) của Việt Nam, nơi quy tụ hàng vạn cá thể chim nước về làm tổ mỗi buổi hoàng hôn.</li>
+              <li><strong>Loài nguy cấp:</strong> Già đẫy Java (chim Già sói), Bồ nông chân xám, Quắm đầu đen, Cò lạo, Cổ rắn (Điêng điểng), Đại bàng đốm lớn, Rồng rộc vàng.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h4>🐾 Thú quý hiếm &amp; Thủy sinh</h4>
+            <ul>
+              <li><strong>Thú Sách Đỏ:</strong> Rái cá lông mũi (<em>Lutra sumatrana</em>), Rái cá vuốt bé, Mèo cá, Tê tê Java, Cầy giông đốm lớn.</li>
+              <li><strong>Quần thể đặc sắc:</strong> Đàn Dơi ngựa Thái Lan khổng lồ tại khu vực Máng Dơi, đàn heo rừng, khỉ đuôi dài.</li>
+              <li><strong>Cá &amp; Côn trùng:</strong> 34–64 loài cá nước ngọt (cá lóc, cá trê, thát lát, rô đồng...) và hơn 209 loài côn trùng.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Habitat UMT -->
+      <div class="tab-panel" id="umt-eco">
+        <div class="info-cards-grid">
+          <div class="mini-card">
+            <h4>🔥 Rừng tràm trên đất than bùn</h4>
+            <p style="font-size:0.92rem; color:var(--text-muted);">
+              Chiếm gần 3.000 ha với lớp than bùn hình thành từ 3.000 – 6.000 năm trước, độ dày từ 1 đến 3 mét. Lớp than bùn này hoạt động như một "miếng bọt biển" khổng lồ lọc nước và giữ ẩm cho cả vùng U Minh Thượng.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>🌾 Rừng hỗn giao &amp; Đồng cỏ ngập mùa</h4>
+            <p style="font-size:0.92rem; color:var(--text-muted);">
+              Ngoài rừng tràm nguyên sinh, Vườn còn có sinh cảnh rừng tràm trên đất sét, đồng cỏ ngập nước theo mùa (trảng năn, trảng sậy) và các đầm lầy mở — nguồn cung cấp thức ăn tự nhiên cho chim nước và lưỡng cư.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>🏅 3 Danh hiệu Quốc tế danh giá</h4>
+            <ul>
+              <li><strong>2006:</strong> Vùng lõi Khu Dự trữ Sinh quyển Thế giới Kiên Giang (UNESCO).</li>
+              <li><strong>2012:</strong> Vườn Di sản ASEAN đầu tiên trên đất than bùn tại Đông Nam Á.</li>
+              <li><strong>2015:</strong> Khu Ramsar thứ 8 của Việt Nam &amp; thứ 2.228 của Thế giới.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: History & Tourism UMT -->
+      <div class="tab-panel" id="umt-history">
+        <div class="info-cards-grid two-cols">
+          <div class="mini-card">
+            <h4>🎖️ Căn cứ địa Cách mạng kiên trung</h4>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;">
+              Trong hai cuộc kháng chiến chống Pháp và chống Mỹ, U Minh Thượng là căn cứ của Liên Tỉnh ủy Hậu Giang, Tỉnh ủy Rạch Giá và Khu Tây Nam Bộ.
+            </p>
+            <ul>
+              <li>Hiện bảo tồn <strong>31 di tích lịch sử, văn hóa</strong> giữa lòng rừng tràm.</li>
+              <li>Chiến sĩ xưa dùng vỏ tràm lợp mái, thân tràm lót sàn giữa vùng rừng thiêng nước độc để bám trụ chiến đấu.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>🛶 Trải nghiệm Du lịch Sinh thái</h4>
+            <ul>
+              <li><strong>Hồ Hoa Mai:</strong> Dấu tích hố bom thời chiến tạo thành hồ nước hình 5 cánh hoa mai tuyệt đẹp, nơi du khách câu cá giải trí và ngắm chim.</li>
+              <li><strong>Xuồng máy xuyên rừng:</strong> Len lỏi qua các con rạch phủ đầy bèo xanh, tham quan Trảng Chim và Máng Dơi ngựa.</li>
+              <li><strong>Thời điểm lý tưởng:</strong> Mùa nước nổi (tháng 8–11); lưu ý mùa khô cao điểm thường hạn chế tham quan vùng lõi để phòng chống cháy rừng.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PHẦN II — U MINH HẠ -->
+  <section id="u-minh-ha" class="park-section umh">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag gold">Phần II • Khu bảo tồn phía Nam sông Trẹm</span>
+        <h2>Vườn Quốc gia U Minh Hạ</h2>
+        <p>
+          Mảnh đất phương Nam trù phú với những cánh rừng tràm bạt ngàn trên lớp than bùn lưu giữ carbon và di sản nghề gác kèo ong mật truyền thống.
+        </p>
+      </div>
+
+      <div class="park-hero-banner umh-border">
+        <div>
+          <h3 style="font-size:1.65rem; color:var(--forest-dark); margin-bottom:8px;">
+            "Kho lưu trữ Carbon &amp; Hồn đất rừng phương Nam"
+          </h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">
+            Tọa lạc tại <strong>tỉnh Cà Mau</strong>, trên địa bàn các xã Khánh Lâm, Khánh An và Đá Bạc (thuộc khu vực hai huyện U Minh và Trần Văn Thời trước đây), cách trung tâm TP. Cà Mau khoảng 40 km. Tiền thân là Khu bảo tồn thiên nhiên Vồ Dơi, được nâng cấp thành Vườn Quốc gia vào năm 2006.
+          </p>
+          <div class="park-badges">
+            <span class="badge amber">🌍 Vùng lõi Khu DTSQ Thế giới Mũi Cà Mau (UNESCO 2009)</span>
+            <span class="badge amber">🍯 Nghề gác kèo ong — Di sản Văn hóa Phi vật thể Quốc gia</span>
+            <span class="badge">📖 Bối cảnh tiểu thuyết "Đất rừng phương Nam"</span>
+          </div>
+        </div>
+
+        <div class="park-quick-facts">
+          <div class="fact-item">
+            <small>Thành lập VQG</small>
+            <strong>20/01/2006</strong>
+          </div>
+          <div class="fact-item">
+            <small>Vùng lõi VQG</small>
+            <strong>8.527,8 ha</strong>
+          </div>
+          <div class="fact-item">
+            <small>Vùng đệm</small>
+            <strong>~25.000 ha</strong>
+          </div>
+          <div class="fact-item">
+            <small>Độ che phủ rừng</small>
+            <strong>~90,2% (~7.690 ha)</strong>
+          </div>
+          <div class="fact-item">
+            <small>Đất than bùn</small>
+            <strong>2.658 ha (31%, dày 0,5–1,5m)</strong>
+          </div>
+          <div class="fact-item">
+            <small>Đất sét phèn</small>
+            <strong>5.873,8 ha (69%)</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- UMH Tabs -->
+      <div class="tabs-bar" id="umhTabs">
+        <button class="tab-btn active-umh" onclick="switchTab('umh', 'umh-bio', this)">🦌 Đa dạng sinh học</button>
+        <button class="tab-btn" onclick="switchTab('umh', 'umh-zone', this)">🗺️ Phân khu &amp; Giá trị Carbon</button>
+        <button class="tab-btn" onclick="switchTab('umh', 'umh-culture', this)">🍯 Gác kèo ong &amp; Trải nghiệm</button>
+      </div>
+
+      <!-- Tab 1: Biodiversity UMH -->
+      <div class="tab-panel active" id="umh-bio">
+        <div class="bio-counter-row">
+          <div class="bio-counter"><strong>176–250</strong><span>Loài thực vật</span></div>
+          <div class="bio-counter"><strong>91–182</strong><span>Loài chim</span></div>
+          <div class="bio-counter"><strong>23–40</strong><span>Loài thú</span></div>
+          <div class="bio-counter"><strong>20–47</strong><span>Loài bò sát, lưỡng cư</span></div>
+          <div class="bio-counter"><strong>37+</strong><span>Loài cá nước ngọt</span></div>
+        </div>
+
+        <div class="info-cards-grid">
+          <div class="mini-card">
+            <h4>🌿 Thảm thực vật ngập lợ &amp; phèn</h4>
+            <ul>
+              <li><strong>Nhóm cây gỗ:</strong> Tràm (<em>Melaleuca cajuputi</em>) chiếm ưu thế tuyệt đối, xen kẽ Móp, Bùi, Trâm khế, Trâm sẹ.</li>
+              <li><strong>Cây bụi &amp; Thảm dưới tán:</strong> Mua lông, mật cật gai, bòng bong, dây choại, trảng năn, trảng sậy và thảm bèo xanh phủ mặt nước.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h4>🐗 Động vật rừng đặc trưng</h4>
+            <ul>
+              <li><strong>Thú quý hiếm:</strong> Rái cá lông mũi, Tê tê Java, Nai, Khỉ đuôi dài, Chồn, Sóc. Đáng chú ý, <strong>Heo rừng</strong> từng vắng bóng thời gian dài đã được ghi nhận tái xuất hiện trong vườn.</li>
+              <li><strong>Bò sát &amp; Lưỡng cư:</strong> Trăn đất, trăn gấm, rắn hổ mang, rùa răng, rùa ba gờ, kỳ đà vân.</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <h4>🐟 Nguồn lợi thủy sản &amp; Chim</h4>
+            <ul>
+              <li><strong>Cá đồng U Minh:</strong> Cá lóc đồng, cá rô, cá trê vàng, cá sặc rằn, lươn đồng sinh sôi mạnh mẽ trong môi trường nước đen giàu hữu cơ.</li>
+              <li><strong>Hệ chim:</strong> Gồm nhiều loài chim nước bản địa và chim di cư quý hiếm nằm trong Sách Đỏ Việt Nam và Danh lục đỏ IUCN.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Zones & Carbon UMH -->
+      <div class="tab-panel" id="umh-zone">
+        <div class="info-cards-grid">
+          <div class="mini-card">
+            <h4>📐 3 Phân khu chức năng (8.527,8 ha)</h4>
+            <ul>
+              <li><strong>Bảo tồn đất than bùn:</strong> ~2.593 ha — bảo vệ nghiêm ngặt lõi rừng tràm tự nhiên cổ.</li>
+              <li><strong>Phục hồi &amp; Sử dụng bền vững:</strong> ~5.134 – 5.190 ha — tái sinh rừng ngập nước và cân bằng sinh thái.</li>
+              <li><strong>Dịch vụ hành chính:</strong> ~743 – 801 ha — phục vụ nghiên cứu và du lịch sinh thái.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>☁️ "Kho lưu trữ Carbon" khổng lồ</h4>
+            <p style="font-size:0.92rem; color:var(--text-muted);">
+              Với 2.658 ha đất than bùn dày 0,5–1,5m (chiếm 31% diện tích), U Minh Hạ đóng vai trò cực kỳ quan trọng trong việc cô lập và lưu giữ carbon hữu cơ, điều hòa vi khí hậu và giảm thiểu phát thải khí nhà kính cho vùng cực Nam Tổ quốc.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>🌊 Vùng lõi Dự trữ Sinh quyển Mũi Cà Mau</h4>
+            <p style="font-size:0.92rem; color:var(--text-muted);">
+              Ngày 26/05/2009, cùng với VQG Mũi Cà Mau và dải rừng phòng hộ ven biển, VQG U Minh Hạ chính thức được UNESCO công nhận là một trong ba vùng lõi của Khu Dự trữ Sinh quyển Thế giới Mũi Cà Mau.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Culture & Tourism UMH -->
+      <div class="tab-panel" id="umh-culture">
+        <div class="info-cards-grid two-cols">
+          <div class="mini-card">
+            <h4>🍯 Nghề gác kèo ong — Di sản Văn hóa Quốc gia</h4>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:10px;">
+              Tự bao đời nay, người dân vùng đệm U Minh Hạ lưu giữ kỹ thuật độc đáo dùng thân tràm, cau gác nghiêng theo hướng nắng để "mời" ong mật rừng (<em>Apis dorsata</em>) về làm tổ.
+            </p>
+            <ul>
+              <li>Mật ong hoa tràm U Minh Hạ vàng óng như nước cam, đặc sánh, hương thơm nồng nàn và giá trị dinh dưỡng cao.</li>
+              <li>Đây là sinh kế bền vững gắn kết người dân với công tác bảo vệ rừng.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>🗼 Đài quan sát 24m &amp; Văn hóa Nam Bộ</h4>
+            <ul>
+              <li><strong>Đài quan sát cao 24m:</strong> Thu trọn vào tầm mắt thảm rừng tràm xanh thẫm bạt ngàn nối liền chân trời.</li>
+              <li><strong>Trải nghiệm dân dã:</strong> Ngồi vỏ lãi len lỏi kênh rạch, câu cá, đặt lờ, hái đọt choại, bồn bồn và thưởng thức cá lóc nướng trui, lẩu mắm U Minh.</li>
+              <li><strong>Dấu ấn văn học:</strong> Vùng đất truyền cảm hứng cho tác phẩm kinh điển <em>"Đất rừng phương Nam"</em> của nhà văn Đoàn Giỏi.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: SO SÁNH TOÀN DIỆN -->
+  <section id="so-sanh">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Đối chiếu khoa học</span>
+        <h2>So sánh U Minh Thượng và U Minh Hạ</h2>
+        <p>
+          Cùng chung nguồn gốc hệ sinh thái rừng tràm trên đất than bùn, nhưng hai vùng rừng sở hữu những điểm khác biệt đặc trưng về địa mạo, danh hiệu và cấu trúc sinh học.
+        </p>
+      </div>
+
+      <div class="compare-controls">
+        <button class="btn btn-primary" id="btnShowTable" onclick="toggleCompareView('table')">📋 Bảng so sánh chi tiết</button>
+        <button class="btn btn-outline" style="color:var(--forest-dark); border-color:var(--border-soft);" id="btnShowChart" onclick="toggleCompareView('chart')">📊 Biểu đồ đa dạng sinh học</button>
+      </div>
+
+      <div class="table-wrapper" id="compareTableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí so sánh</th>
+              <th>🌲 VQG U Minh Thượng</th>
+              <th>🍯 VQG U Minh Hạ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vị trí địa lý &amp; Hành chính</td>
+              <td>Phía Bắc sông Trẹm. Thuộc xã U Minh Thượng, <strong>tỉnh An Giang</strong> (trước 2025 là tỉnh Kiên Giang). Cách Rạch Giá ~60–65 km.</td>
+              <td>Phía Nam sông Trẹm. Thuộc các xã Khánh Lâm, Khánh An, Đá Bạc, <strong>tỉnh Cà Mau</strong>. Cách TP. Cà Mau ~40 km.</td>
+            </tr>
+            <tr>
+              <td>Năm thành lập Vườn Quốc gia</td>
+              <td><strong>14/01/2002</strong> (Quyết định 11/2002/QĐ-TTg).</td>
+              <td><strong>20/01/2006</strong> (Quyết định 112/QĐ-TTg, nâng cấp từ KBT Vồ Dơi).</td>
+            </tr>
+            <tr>
+              <td>Diện tích Vùng lõi &amp; Vùng đệm</td>
+              <td>Tổng diện tích ~21.107 ha (<strong>Vùng lõi: 8.038 – 8.053 ha</strong>; Vùng đệm: 13.069 ha). Có đê bao 60 km khép kín.</td>
+              <td><strong>Vùng lõi: 8.527,8 ha</strong> (rừng chiếm ~90,2%); <strong>Vùng đệm: ~25.000 ha</strong>.</td>
+            </tr>
+            <tr>
+              <td>Đặc điểm tầng Đất than bùn</td>
+              <td>~3.000 ha đất than bùn cổ (3.000–6.000 năm), độ dày lớn từ <strong>1,0 – 3,0 mét</strong>.</td>
+              <td>2.658 ha đất than bùn (31% diện tích), dày <strong>0,5 – 1,5 mét</strong>; 69% còn lại là đất sét phèn.</td>
+            </tr>
+            <tr>
+              <td>Danh hiệu Quốc tế</td>
+              <td>
+                • Khu DTSQ Thế giới Kiên Giang (2006)<br>
+                • <strong>Vườn Di sản ASEAN</strong> đầu tiên trên đất than bùn (2012)<br>
+                • <strong>Khu Ramsar Thế giới</strong> #2.228 (2015)
+              </td>
+              <td>
+                • Vùng lõi <strong>Khu DTSQ Thế giới Mũi Cà Mau</strong> (UNESCO công nhận ngày 26/05/2009)
+              </td>
+            </tr>
+            <tr>
+              <td>Cấu trúc thảm thực vật</td>
+              <td>Lưu giữ diện tích <strong>rừng cực đỉnh nguyên sinh</strong> nhiều hơn; ưu hợp tràm hỗn giao trên than bùn, có bèo tấm quý hiếm.</td>
+              <td>Gồm rừng tràm tự nhiên (~1.100–1.633 ha) và rừng tràm trồng phục hồi (~6.055–6.538 ha) xen trảng móp, năn, sậy.</td>
+            </tr>
+            <tr>
+              <td>Đa dạng loài ghi nhận</td>
+              <td>254–260 thực vật; 184–188 chim; 32 thú; 39–51 bò sát lưỡng cư (57–72 loài Sách Đỏ).</td>
+              <td>176–250 thực vật; 91–182 chim; 23–40 thú; 20–47 bò sát lưỡng cư; 37+ loài cá.</td>
+            </tr>
+            <tr>
+              <td>Điểm nhấn Văn hóa &amp; Du lịch</td>
+              <td>31 di tích lịch sử cách mạng, Hồ Hoa Mai, Máng Dơi ngựa, Trảng Chim, đi xuồng máy mùa nước nổi.</td>
+              <td>Di sản Nghề gác kèo ong, Đài quan sát cao 24m, bối cảnh <em>Đất rừng phương Nam</em>, ẩm thực đồng quê Cà Mau.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Visual Comparison Chart -->
+      <div class="chart-box" id="compareChartWrap">
+        <h3 style="margin-bottom:8px; color:var(--forest-dark);">Biểu đồ đối chiếu số lượng loài ghi nhận (mức tối đa thống kê)</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:24px;">
+          <span style="display:inline-block; width:12px; height:12px; background:var(--forest-mid); border-radius:3px;"></span> U Minh Thượng &nbsp;&nbsp;
+          <span style="display:inline-block; width:12px; height:12px; background:var(--honey-gold); border-radius:3px;"></span> U Minh Hạ
+        </p>
+
+        <div class="bar-row">
+          <div class="bar-label"><span>🌿 Thực vật có mạch</span><span>UMT: ~260 loài | UMH: ~250 loài</span></div>
+          <div class="bar-track"><div class="bar-fill-umt" style="width: 92%"></div></div>
+          <div class="bar-track"><div class="bar-fill-umh" style="width: 88%"></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label"><span>🦅 Chim (Chim nước &amp; Chim rừng)</span><span>UMT: ~188 loài | UMH: ~182 loài</span></div>
+          <div class="bar-track"><div class="bar-fill-umt" style="width: 75%"></div></div>
+          <div class="bar-track"><div class="bar-fill-umh" style="width: 72%"></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label"><span>🦎 Bò sát &amp; Lưỡng cư</span><span>UMT: ~51 loài | UMH: ~47 loài</span></div>
+          <div class="bar-track"><div class="bar-fill-umt" style="width: 45%"></div></div>
+          <div class="bar-track"><div class="bar-fill-umh" style="width: 41%"></div></div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-label"><span>🐾 Thú (Động vật có vú)</span><span>UMT: 32 loài | UMH: ~40 loài (bao gồm kiểm kê mở rộng)</span></div>
+          <div class="bar-track"><div class="bar-fill-umt" style="width: 32%"></div></div>
+          <div class="bar-track"><div class="bar-fill-umh" style="width: 40%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: THƯ VIỆN SINH VẬT TIÊU BIỂU -->
+  <section id="sinh-vat" style="background: #eef4ef; border-top: 1px solid var(--border-soft);">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Kho tàng đa dạng sinh học</span>
+        <h2>Các loài Sinh vật Tiêu biểu Rừng U Minh</h2>
+        <p>Lọc theo nhóm sinh vật để khám phá những loài đặc hữu và quý hiếm đang được bảo vệ nghiêm ngặt tại cả hai Vườn Quốc gia.</p>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-btn active" onclick="filterSpecies('all', this)">Tất cả (9)</button>
+        <button class="filter-btn" onclick="filterSpecies('flora', this)">🌿 Thực vật</button>
+        <button class="filter-btn" onclick="filterSpecies('mammal', this)">🐾 Thú &amp; Bò sát</button>
+        <button class="filter-btn" onclick="filterSpecies('bird', this)">🦅 Chim quý hiếm</button>
+        <button class="filter-btn" onclick="filterSpecies('insect', this)">🐝 Thủy sản &amp; Côn trùng</button>
+      </div>
+
+      <div class="species-grid" id="speciesGrid">
+        <!-- 1 -->
+        <div class="species-card" data-cat="flora">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Cây Tràm cừ / Tràm bản địa</h4>
+                <span class="species-sci">Melaleuca cajuputi</span>
+              </div>
+              <div class="species-icon">🌲</div>
+            </div>
+            <p class="species-desc">Loài cây chủ lực kiến tạo nên toàn bộ hệ sinh thái rừng U Minh. Chịu được đất phèn chua và ngập nước quanh năm, hoa tràm là nguồn mật chính cho nghề gác kèo ong.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge">UM Thượng &amp; Hạ</span>
+            <span class="badge amber">Loài ưu thế</span>
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="species-card" data-cat="mammal">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Rái cá lông mũi</h4>
+                <span class="species-sci">Lutra sumatrana</span>
+              </div>
+              <div class="species-icon">🦦</div>
+            </div>
+            <p class="species-desc">Loài thú ăn thịt sống bán thủy sinh cực kỳ quý hiếm, từng được cho là gần như tuyệt chủng nhưng vẫn duy trì quần thể ổn định tại đầm lầy than bùn U Minh.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge red-book">Sách Đỏ IUCN (EN)</span>
+            <span class="badge">UM Thượng &amp; Hạ</span>
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="species-card" data-cat="bird">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Già đẫy Java (Già sói)</h4>
+                <span class="species-sci">Leptoptilos javanicus</span>
+              </div>
+              <div class="species-icon">🦅</div>
+            </div>
+            <p class="species-desc">Loài hạc cỡ lớn có đầu hói đặc trưng, thường kiếm ăn tại các vùng đất ngập nước mở và khu vực Hồ Hoa Mai thuộc U Minh Thượng.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge red-book">Sách Đỏ VN &amp; IUCN</span>
+            <span class="badge">U Minh Thượng</span>
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="species-card" data-cat="mammal">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Mèo cá</h4>
+                <span class="species-sci">Prionailurus viverrinus</span>
+              </div>
+              <div class="species-icon">🐆</div>
+            </div>
+            <p class="species-desc">Loài mèo hoang dã có màng chân nhẹ giúp bơi lội giỏi để săn cá và ếch nhái dọc các con kênh rạch trong rừng tràm nguyên sinh.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge red-book">Nguy cấp (VU)</span>
+            <span class="badge">UM Thượng &amp; Hạ</span>
+          </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="species-card" data-cat="flora">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Dây Choại &amp; Dương xỉ rừng ngập</h4>
+                <span class="species-sci">Stenochlaena palustris</span>
+              </div>
+              <div class="species-icon">🌿</div>
+            </div>
+            <p class="species-desc">Loài dương xỉ leo mọc dày đặc dưới tán tràm, đan xen cùng cây móp và sậy. Đọt choại non là đặc sản rau rừng trứ danh của người dân U Minh.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge">UM Thượng &amp; Hạ</span>
+            <span class="badge amber">Đặc sản bản địa</span>
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="species-card" data-cat="bird">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Bồ nông chân xám</h4>
+                <span class="species-sci">Pelecanus philippensis</span>
+              </div>
+              <div class="species-icon">🦢</div>
+            </div>
+            <p class="species-desc">Loài chim nước cỡ lớn có túi họng đặc trưng, thường xuất hiện theo đàn tại vùng đất ngập nước Ramsar U Minh Thượng vào mùa nước nổi.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge red-book">Sách Đỏ Việt Nam</span>
+            <span class="badge">U Minh Thượng</span>
+          </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="species-card" data-cat="mammal">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Tê tê Java &amp; Trăn đất</h4>
+                <span class="species-sci">Manis javanica / Python bivittatus</span>
+              </div>
+              <div class="species-icon">🦎</div>
+            </div>
+            <p class="species-desc">Tê tê Java (cực kỳ nguy cấp) cùng các loài bò sát lớn như trăn đất, trăn gấm, kỳ đà và rùa răng sinh sống trong các hốc cây mục và lớp thảm thực vật dày.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge red-book">Cực kỳ nguy cấp (CR)</span>
+            <span class="badge">UM Thượng &amp; Hạ</span>
+          </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="species-card" data-cat="insect">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Ong mật rừng (Ong khoái)</h4>
+                <span class="species-sci">Apis dorsata</span>
+              </div>
+              <div class="species-icon">🐝</div>
+            </div>
+            <p class="species-desc">Xây tổ khổng lồ trên các cành tràm hoặc kèo gỗ do thợ rừng gác. Tạo nên mật ong hoa tràm vàng sánh, gắn với Di sản phi vật thể nghề gác kèo ong U Minh Hạ.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge amber">Di sản văn hóa</span>
+            <span class="badge">U Minh Hạ &amp; Thượng</span>
+          </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="species-card" data-cat="insect">
+          <div>
+            <div class="species-top">
+              <div>
+                <h4>Cá đồng U Minh (Lóc, Trê vàng, Rô)</h4>
+                <span class="species-sci">Channa striata / Clarias macrocephalus</span>
+              </div>
+              <div class="species-icon">🐟</div>
+            </div>
+            <p class="species-desc">Thích nghi với nước phèn chua ít oxy nhờ cơ quan hô hấp phụ. Phát triển mạnh mẽ theo chu kỳ lũ - cạn hàng năm dưới tán rừng tràm ngập nước.</p>
+          </div>
+          <div class="species-footer">
+            <span class="badge">UM Thượng &amp; Hạ</span>
+            <span class="badge amber">Thủy sản đặc trưng</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: BẢO TỒN & TRẮC NGHIỆM -->
+  <section id="bao-ton">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Thách thức &amp; Tương tác</span>
+        <h2>Bảo tồn Rừng Than Bùn &amp; Kiểm tra Kiến thức</h2>
+        <p>Bảo vệ rừng U Minh không chỉ là giữ cây xanh mà là giữ ẩm cho tầng đất than bùn dễ cháy vào mùa khô và ứng phó với biến đổi khí hậu.</p>
+      </div>
+
+      <div class="conservation-grid">
+        <!-- Conservation Info -->
+        <div class="card">
+          <h3>🛡️ Thách thức &amp; Giải pháp Bảo tồn</h3>
+          <div style="margin-top:16px; display:flex; flex-direction:column; gap:16px;">
+            <div style="padding:14px; background:#fef2f2; border-left:4px solid #dc2626; border-radius:8px;">
+              <strong style="color:#991b1b;">1. Nguy cơ cháy rừng mùa khô</strong>
+              <p style="font-size:0.88rem; color:#4b5563; margin-top:4px;">
+                Khi mực nước xuống thấp từ tháng 2 – tháng 5, lớp than bùn và lá tràm khô trở thành vật liệu cháy ngầm cực kỳ nguy hiểm (từng xảy ra đại hỏa hoạn năm 2002). Giải pháp then chốt là vận hành cống đập giữ nước khép kín theo mùa.
+              </p>
+            </div>
+            <div style="padding:14px; background:#eff6ff; border-left:4px solid #2563eb; border-radius:8px;">
+              <strong style="color:#1e40af;">2. Xâm nhập mặn &amp; Biến đổi khí hậu</strong>
+              <p style="font-size:0.88rem; color:#4b5563; margin-top:4px;">
+                Nước biển dâng và hạn hán kéo dài làm thay đổi độ pH và độ mặn, đe dọa hệ sinh thái nước ngọt - phèn đặc hữu và làm suy giảm quần thể loài quý hiếm.
+              </p>
+            </div>
+            <div style="padding:14px; background:#ecfdf5; border-left:4px solid #059669; border-radius:8px;">
+              <strong style="color:#065f46;">3. Sinh kế cộng đồng vùng đệm</strong>
+              <p style="font-size:0.88rem; color:#4b5563; margin-top:4px;">
+                Phát triển du lịch sinh thái có trách nhiệm, nghề gác kèo ong bền vững, nuôi cá đồng tự nhiên và giao khoán bảo vệ rừng giúp người dân gắn bó lâu dài với rừng.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Quiz -->
+        <div class="quiz-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0;">🧠 Trắc nghiệm: Bạn hiểu U Minh đến đâu?</h3>
+            <span id="quizProgress" class="badge">Câu 1 / 5</span>
+          </div>
+          <p id="quizQuestion" style="font-weight:600; font-size:1rem; color:var(--forest-dark); margin-bottom:10px;"></p>
+          <div id="quizOptions"></div>
+          <div id="quizFeedback" class="quiz-feedback"></div>
+          <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+            <span id="quizScoreText" style="font-size:0.86rem; color:var(--text-muted);">Điểm hiện tại: 0</span>
+            <button id="quizNextBtn" class="btn btn-primary" style="padding:8px 18px; font-size:0.85rem; display:none;" onclick="nextQuestion()">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Hệ Sinh Thái U Minh</h4>
+          <p style="font-size:0.88rem; line-height:1.65;">
+            Chuyên trang tổng hợp kiến thức khoa học về hệ sinh thái rừng tràm ngập nước trên đất than bùn tại Việt Nam, giới thiệu chi tiết hai phân khu Vườn Quốc gia U Minh Thượng và Vườn Quốc gia U Minh Hạ.
+          </p>
+        </div>
+        <div>
+          <h4>Điều hướng nhanh</h4>
+          <ul>
+            <li><a href="#tong-quan">Tổng quan &amp; Đất than bùn</a></li>
+            <li><a href="#u-minh-thuong">Phần I: U Minh Thượng</a></li>
+            <li><a href="#u-minh-ha">Phần II: U Minh Hạ</a></li>
+            <li><a href="#so-sanh">So sánh U Minh Thượng &amp; Hạ</a></li>
+            <li><a href="#sinh-vat">Thư viện Sinh vật</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Nguồn tham chiếu dữ liệu</h4>
+          <p style="font-size:0.84rem; color:rgba(255,255,255,0.72);">
+            Tổng hợp từ Cục Bảo tồn Thiên nhiên &amp; Đa dạng sinh học, Cổng thông tin VQG U Minh Thượng (tỉnh An Giang) &amp; VQG U Minh Hạ (tỉnh Cà Mau), danh mục UNESCO/Ramsar và Sách Đỏ Việt Nam.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Hệ Sinh Thái U Minh — Giáo dục &amp; Bảo tồn Thiên nhiên Việt Nam.</span>
+        <a href="#top" style="color:var(--honey-gold);">↑ Quay lên đầu trang</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // 2. Interactive Map Region Details
+    const mapDetails = {
+      umt: '<strong>🌲 Vườn Quốc gia U Minh Thượng (Tỉnh An Giang — Kiên Giang cũ):</strong> Nằm phía Bắc sông Trẹm. Diện tích vùng lõi ~8.038–8.053 ha (tổng ~21.107 ha), có đê bao 60 km. Là Vườn Di sản ASEAN trên đất than bùn đầu tiên (2012) và Khu Ramsar Thế giới (2015).',
+      umh: '<strong>🍯 Vườn Quốc gia U Minh Hạ (Tỉnh Cà Mau):</strong> Nằm phía Nam sông Trẹm. Vùng lõi 8.527,8 ha và vùng đệm ~25.000 ha. Là vùng lõi Khu Dự trữ Sinh quyển Thế giới Mũi Cà Mau (2009), nổi tiếng với vai trò kho lưu trữ carbon và nghề gác kèo ong.',
+      trem: '<strong>🌊 Ranh giới tự nhiên — Sông Trẹm &amp; Sông Cái Tàu:</strong> Chiều dài khoảng 42 km, nước mang màu nâu đỏ đặc trưng của chất tannin lá tràm. Dòng sông chảy từ kênh Tân Bằng - Cán Gáo ra ngã ba sông Ông Đốc, phân tách rừng U Minh thành U Minh Thượng và U Minh Hạ.'
+    };
+    function showMapInfo(key) {
+      document.getElementById('mapInfoPanel').innerHTML = mapDetails[key];
+    }
+
+    // 3. Interactive Peatland Soil Layers
+    const soilDetails = {
+      1: '<strong>1. Tầng tán rừng Tràm (Melaleuca cajuputi):</strong> Chiếm ưu thế tuyệt đối, mọc thành quần thể hỗn giao cùng cây móp, trâm, bùi và tầng dây leo choại, dương xỉ bên dưới. Bộ rễ tràm thích nghi hoàn hảo với môi trường ngập nước chua phèn và giúp cố định lớp than bùn bên dưới.',
+      2: '<strong>2. Tầng nước ngập phèn giàu Tannin:</strong> Nước rừng U Minh có màu nâu đỏ sẫm như nước trà đặc (từ lá tràm, rễ cây phân hủy và than bùn). Mực nước điều tiết theo mùa giúp duy trì độ ẩm ngăn cháy ngầm và là môi trường sống cho hơn 30–60 loài cá đồng.',
+      3: '<strong>3. Tầng Đất Than Bùn cổ đại (Peatland):</strong> Hình thành từ xác thực vật tích tụ hàng nghìn năm (3.000–6.000 năm) trong điều kiện yếm khí. Dày 1–3m ở U Minh Thượng và 0,5–1,5m ở U Minh Hạ. Đây là bể chứa carbon khổng lồ và bộ lọc nước ngầm tự nhiên.',
+      4: '<strong>4. Tầng nền Đất Sét phèn cổ đại:</strong> Nằm dưới lớp than bùn (hoặc lộ thiên ở 69% diện tích U Minh Hạ), chứa hàm lượng phèn sắt/nhôm cao. Khi giữ ngập nước ổn định, tầng đất này không bị oxy hóa gây chua hóa cực đoan cho môi trường.'
+    };
+    function selectLayer(num, el) {
+      document.querySelectorAll('.soil-layer').forEach(l => l.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('soilDetailBox').innerHTML = soilDetails[num];
+    }
+
+    // 4. Tabs for U Minh Thuong & U Minh Ha
+    function switchTab(sectionPrefix, panelId, btn) {
+      const container = document.getElementById(sectionPrefix === 'umt' ? 'u-minh-thuong' : 'u-minh-ha');
+      const activeClass = sectionPrefix === 'umt' ? 'active-umt' : 'active-umh';
+
+      container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active-umt', 'active-umh'));
+      btn.classList.add(activeClass);
+
+      container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    // 5. Toggle Comparison Table vs Chart
+    function toggleCompareView(mode) {
+      const tableWrap = document.getElementById('compareTableWrap');
+      const chartWrap = document.getElementById('compareChartWrap');
+      const btnTable = document.getElementById('btnShowTable');
+      const btnChart = document.getElementById('btnShowChart');
+
+      if (mode === 'table') {
+        tableWrap.style.display = 'block';
+        chartWrap.style.display = 'none';
+        btnTable.className = 'btn btn-primary';
+        btnChart.className = 'btn btn-outline';
+        btnChart.style.color = 'var(--forest-dark)';
+        btnChart.style.borderColor = 'var(--border-soft)';
+      } else {
+        tableWrap.style.display = 'none';
+        chartWrap.style.display = 'block';
+        btnChart.className = 'btn btn-primary';
+        btnChart.style.color = '';
+        btnTable.className = 'btn btn-outline';
+        btnTable.style.color = 'var(--forest-dark)';
+        btnTable.style.borderColor = 'var(--border-soft)';
+      }
+    }
+
+    // 6. Filter Species Cards
+    function filterSpecies(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.species-card').forEach(card => {
+        if (category === 'all' || card.dataset.cat === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 7. Interactive Quiz
+    const quizData = [
+      {
+        q: 'Dòng sông nào đóng vai trò là ranh giới tự nhiên chia tách rừng U Minh Thượng và U Minh Hạ?',
+        options: ['Sông Hậu', 'Sông Trẹm', 'Sông Cửu Long', 'Sông Vàm Cỏ'],
+        answer: 1,
+        explain: 'Chính xác! Sông Trẹm (dài khoảng 42 km) cùng với sông Cái Tàu chia rừng U Minh thành 2 phần: U Minh Thượng (phía Bắc) và U Minh Hạ (phía Nam).'
+      },
+      {
+        q: 'Vườn Quốc gia nào được công nhận là Khu Ramsar Thế giới và Vườn Di sản ASEAN đầu tiên trên đất than bùn tại Đông Nam Á?',
+        options: ['VQG U Minh Thượng', 'VQG U Minh Hạ', 'Cả hai đều là Khu Ramsar', 'VQG Tràm Chim'],
+        answer: 0,
+        explain: 'Đúng rồi! VQG U Minh Thượng được công nhận là Vườn Di sản ASEAN (2012) và Khu Ramsar thứ 8 của Việt Nam (2015). VQG U Minh Hạ là vùng lõi Khu Dự trữ Sinh quyển Thế giới Mũi Cà Mau (2009).'
+      },
+      {
+        q: 'Lớp đất đặc biệt nào nằm dưới tán rừng tràm U Minh, đóng vai trò như "kho lưu trữ carbon" khổng lồ?',
+        options: ['Đất đỏ Bazan', 'Đất cát pha biển', 'Đất than bùn cổ đại', 'Đất phù sa ngọt không phèn'],
+        answer: 2,
+        explain: 'Chuẩn xác! Lớp đất than bùn hình thành từ xác thực vật tích tụ hàng nghìn năm dày từ 0,5m đến 3m là điểm đặc trưng quý hiếm nhất của hệ sinh thái rừng U Minh.'
+      },
+      {
+        q: 'Nghề truyền thống nào tại U Minh Hạ đã được công nhận là Di sản Văn hóa Phi vật thể Quốc gia?',
+        options: ['Nghề dệt chiếu lác', 'Nghề gác kèo ong mật', 'Nghề làm gốm đất nung', 'Nghề trồng lúa nổi'],
+        answer: 1,
+        explain: 'Tuyệt vời! Nghề gác kèo ong mật rừng U Minh Hạ vừa tạo ra mật ong hoa tràm trứ danh vừa là sinh kế bảo vệ rừng bền vững.'
+      },
+      {
+        q: 'Loài thú bán thủy sinh cực kỳ quý hiếm nào trong Sách Đỏ vẫn còn sinh sống tại hệ sinh thái rừng U Minh?',
+        options: ['Gấu trúc khổng lồ', 'Rái cá lông mũi (Lutra sumatrana)', 'Hổ Đông Dương', 'Sao la'],
+        answer: 1,
+        explain: 'Chính xác! Rái cá lông mũi là một trong những loài động vật chỉ thị quý hiếm nhất được bảo tồn tại cả U Minh Thượng và U Minh Hạ.'
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuestion() {
+      const item = quizData[currentQ];
+      answered = false;
+      document.getElementById('quizProgress').textContent = `Câu ${currentQ + 1} / ${quizData.length}`;
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizFeedback').style.display = 'none';
+      document.getElementById('quizNextBtn').style.display = 'none';
+
+      const optionsDiv = document.getElementById('quizOptions');
+      optionsDiv.innerHTML = '';
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+        btn.onclick = () => checkAnswer(idx, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIdx, btnEl) {
+      if (answered) return;
+      answered = true;
+      const item = quizData[currentQ];
+      const allBtns = document.querySelectorAll('.quiz-option');
+      allBtns.forEach(b => b.disabled = true);
+
+      const feedback = document.getElementById('quizFeedback');
+      feedback.style.display = 'block';
+
+      if (selectedIdx === item.answer) {
+        btnEl.classList.add('correct');
+        score++;
+        feedback.style.background = '#d1fae5';
+        feedback.style.color = '#065f46';
+        feedback.innerHTML = `✅ ${item.explain}`;
+      } else {
+        btnEl.classList.add('wrong');
+        allBtns[item.answer].classList.add('correct');
+        feedback.style.background = '#fee2e2';
+        feedback.style.color = '#991b1b';
+        feedback.innerHTML = `❌ Chưa đúng. ${item.explain}`;
+      }
+
+      document.getElementById('quizScoreText').textContent = `Điểm hiện tại: ${score} / ${quizData.length}`;
+      const nextBtn = document.getElementById('quizNextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = currentQ < quizData.length - 1 ? 'Câu tiếp theo →' : 'Làm lại bài kiểm tra ↻';
+    }
+
+    function nextQuestion() {
+      if (currentQ < quizData.length - 1) {
+        currentQ++;
+      } else {
+        currentQ = 0;
+        score = 0;
+        document.getElementById('quizScoreText').textContent = `Điểm hiện tại: 0`;
+      }
+      renderQuestion();
+    }
+
+    // Initialize Quiz
+    renderQuestion();
+  </script>
+</body>
+</html>
